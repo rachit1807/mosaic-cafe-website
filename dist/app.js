@@ -34,6 +34,8 @@ const catalog=[
  ...group('desserts',img.blueberry,[['Blueberry Muffin',129,'Soft vanilla muffin packed with blueberries.']]),
  ...group('desserts',img.matcha,[['Vanilla Sundae',159,'Vanilla scoops, nuts and chocolate sauce.']])
 ];
+const assetSlug=name=>name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+catalog.forEach(product=>{product.image=`assets/${assetSlug(product.name)}.png`});
 let current=0,quantity=1,cart=[],activeFilter='all';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=n=>`₹${n}`;
 function renderDots(){const nav=$('#flavourNav');nav.innerHTML=drinks.map((d,i)=>`<button class="flavour-dot ${i===current?'active':''}" data-index="${i}" aria-label="Show ${d.name}"><img src="${d.image}" alt=""></button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>showDrink(+b.dataset.index));}
