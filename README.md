@@ -1,5 +1,7 @@
 # Mosaic Café
 
+[![Live Website](https://img.shields.io/badge/Live_Website-Open_Mosaic_Café-183928?style=for-the-badge&logo=githubpages&logoColor=white)](https://rachit1807.github.io/mosaic-cafe-website/)
+
 An immersive café website that combines animated drink showcases, realistic menu photography, custom drink options, and a searchable 76-item food and beverage catalogue.
 
 ## Technology
@@ -43,7 +45,9 @@ Then open [http://127.0.0.1:4173](http://127.0.0.1:4173) in a browser.
 
 ## Deployment
 
-The project is fully static and ready for GitHub Pages. Publish the `dist` directory through a GitHub Pages workflow or copy its contents to the selected Pages publishing branch.
+The frontend is published from `dist` through GitHub Actions and GitHub Pages.
+
+**Live URL:** [https://rachit1807.github.io/mosaic-cafe-website/](https://rachit1807.github.io/mosaic-cafe-website/)
 
 ## Notes
 
