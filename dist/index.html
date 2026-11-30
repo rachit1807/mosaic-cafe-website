@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mosaic Café — crafted drinks, comforting plates and a different mood in every cup.">
+  <title>Mosaic Café — Drinks & Bites</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23101814'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' font-family='serif' font-style='italic' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark">M</div>
+    <p>MOSAIC CAFÉ</p>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Mosaic Café home"><span>M</span> MOSAIC CAFÉ</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#drinks">Drinks</a>
+      <a href="#food">Food</a>
+      <a href="#story">Our story</a>
+    </nav>
+    <button class="bag-button" id="bagButton" aria-label="Open shopping bag">Bag <span id="bagCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-live="polite">
+      <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+      <div class="hero-word" id="heroWord">MATCHA</div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span id="heroIndex">01</span> / 06 &nbsp; · &nbsp; ICED DRINK</p>
+        <h1 id="heroTitle">Iced Matcha<br><em>Latte</em></h1>
+        <p id="heroDescription">Ceremonial matcha shaken with cold milk and plenty of ice.</p>
+        <div class="notes" id="heroNotes"><span>matcha</span><span>milk</span><span>ice</span></div>
+        <p class="price-line">From <strong id="heroPrice">₹189</strong></p>
+      </div>
+
+      <div class="product-stage" id="productStage">
+        <div class="ingredient i1" id="ingredient1">LEAF</div>
+        <div class="ingredient i2" id="ingredient2">ICE</div>
+        <div class="ingredient i3" id="ingredient3">MATCHA</div>
+        <div class="halo"></div>
+        <div class="cup-3d" id="cup3d">
+          <img id="heroImage" class="hero-image" src="assets/iced-matcha-latte.png" alt="Iced Matcha Latte">
+          <div class="liquid-window" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        </div>
+        <p class="drag-hint">Drag or use arrow keys</p>
+      </div>
+
+      <form class="customizer" id="customizer">
+        <div class="customizer-head"><div><span>MAKE IT YOURS</span><strong id="panelProduct">Iced Matcha Latte</strong></div><span id="panelPrice">₹189</span></div>
+        <fieldset><legend>Size</legend><div class="choice-row"><label><input type="radio" name="size" value="0" checked><span>Regular</span></label><label><input type="radio" name="size" value="50"><span>Large +₹50</span></label></div></fieldset>
+        <fieldset><legend>Milk</legend><select id="milk"><option>Regular milk</option><option>Oat milk +₹40</option><option>Almond milk +₹40</option><option>No milk</option></select></fieldset>
+        <fieldset><legend>Ice</legend><div class="choice-row"><label><input type="radio" name="ice" checked><span>Normal</span></label><label><input type="radio" name="ice"><span>Less</span></label><label><input type="radio" name="ice"><span>None</span></label></div></fieldset>
+        <fieldset><legend>Sweetness</legend><input id="sweetness" type="range" min="0" max="100" value="50"><div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div></fieldset>
+        <fieldset><legend>Add-ons</legend><label class="check"><input id="topping" type="checkbox"><span>Whipped cream</span><b>+₹35</b></label></fieldset>
+        <div class="add-row"><div class="quantity"><button type="button" id="minus">−</button><span id="quantity">1</span><button type="button" id="plus">+</button></div><button class="add-button" id="addHero" type="button">Add to bag · <span id="addPrice">₹189</span></button></div>
+      </form>
+
+      <div class="flavour-nav" id="flavourNav" aria-label="Choose a drink"></div>
+      <button class="nav-arrow prev" id="prevDrink" aria-label="Previous drink">‹</button>
+      <button class="nav-arrow next" id="nextDrink" aria-label="Next drink">›</button>
+    </section>
+
+    <section class="menu-section" id="drinks">
+      <div class="section-heading"><p>THE DRINK LIST</p><h2>Six moods.<br><em>One for right now.</em></h2><p>Pick a drink to return to its flavour world, customise it, and add it to your bag.</p></div>
+      <div class="drink-grid" id="drinkGrid"></div>
+    </section>
+
+    <section class="food-section" id="food">
+      <div class="section-heading light"><p>FOOD & COMFORT</p><h2>Come hungry.<br><em>Stay a little longer.</em></h2></div>
+      <div class="menu-intro"><div><strong id="menuCount">72</strong><span>items across drinks and food</span></div><label><span>Search the menu</span><input id="menuSearch" type="search" placeholder="Try coffee, pasta, burger…"></label></div>
+      <div class="food-tabs" role="tablist"><button class="active" data-filter="all">All</button><button data-filter="coffee">Coffee</button><button data-filter="tea">Tea</button><button data-filter="juice">Juice & cold drinks</button><button data-filter="burgers">Burgers & sandwiches</button><button data-filter="quick">Quick bites</button><button data-filter="pasta">Pasta & noodles</button><button data-filter="mains">Mains</button><button data-filter="pizza">Pizza</button><button data-filter="desserts">Desserts</button></div>
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-orbit"><span>GOOD FOOD · GOOD DRINKS · GOOD MOODS · </span></div>
+      <div><p class="eyebrow">OUR LITTLE CORNER</p><h2>A café made for<br><em>unhurried moments.</em></h2></div>
+      <div><p>Mosaic brings colourful drinks and familiar café comfort food together—prepared to order, served without the fuss.</p><p class="address">Open daily · 10 AM – 11 PM<br>Your neighbourhood, India</p><a href="#food">Explore the full menu</a></div>
+    </section>
+  </main>
+
+  <aside class="bag" id="bag" aria-hidden="true"><div class="bag-head"><div><p>YOUR ORDER</p><h2>Shopping bag</h2></div><button id="closeBag" aria-label="Close bag">×</button></div><div class="bag-items" id="bagItems"><p class="empty">Your bag is waiting for something delicious.</p></div><div class="bag-foot"><div><span>Subtotal</span><strong id="subtotal">₹0</strong></div><button id="checkout">Demo checkout</button><small>Demonstration only. No payment will be collected.</small></div></aside>
+  <div class="scrim" id="scrim"></div>
+
+  <footer><a class="brand" href="#home"><span>M</span> MOSAIC CAFÉ</a><p>Drinks with personality. Food with comfort.</p><p>© 2026 Mosaic Café</p></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
