@@ -43,11 +43,6 @@ python3 -m http.server 4173 --directory dist
 
 Then open [http://127.0.0.1:4173](http://127.0.0.1:4173) in a browser.
 
-## Deployment
-
-The frontend is published from `dist` through GitHub Actions and GitHub Pages.
-
-**Live URL:** [https://rachit1807.github.io/mosaic-cafe-website/](https://rachit1807.github.io/mosaic-cafe-website/)
 
 ## Notes
 
