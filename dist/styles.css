@@ -22,3 +22,9 @@
 @media(max-width:1200px){.food-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:800px){.food-grid{grid-template-columns:repeat(2,1fr)}.menu-intro{align-items:stretch;flex-direction:column}.cup-3d{height:88%}}
 @media(max-width:520px){.food-grid{grid-template-columns:1fr}.menu-image{height:250px}.liquid-window{left:27%;width:46%}}
+
+/* Checkout receipt */
+.receipt{border:0;border-radius:24px;padding:32px;max-width:650px;width:calc(100% - 32px);max-height:90vh;margin:auto;background:#f6f1e6;color:#183928;box-shadow:0 24px 100px #0005}
+.receipt::backdrop{background:#07170dcc;backdrop-filter:blur(6px)}
+.receipt-brand{letter-spacing:.18em;font-weight:700}.receipt h2{font-size:42px;margin:16px 0}.receipt p{line-height:1.6;margin:16px 0}.receipt-table-wrap{overflow:auto}.receipt table{width:100%;border-collapse:collapse;font-size:14px}.receipt th,.receipt td{text-align:right;padding:14px 6px;border-bottom:1px solid #18392830}.receipt th:first-child,.receipt td:first-child{text-align:left}.receipt td small{display:block;opacity:.7;margin-top:5px}.receipt-total{display:flex;justify-content:space-between;font-size:24px;padding:24px 0}.receipt-note{font-size:13px}.receipt-actions{display:flex;gap:12px;flex-wrap:wrap}.receipt button{background:#183928;color:#f6f1e6;border:0;border-radius:30px;padding:14px 22px;cursor:pointer}#checkout:disabled{opacity:.45;cursor:not-allowed}
+@media print{body>*:not(.receipt){display:none!important}.receipt{position:static;display:block;max-width:none;max-height:none;width:100%;padding:0;box-shadow:none;overflow:visible}.receipt-actions{display:none}.receipt::backdrop{background:white}}

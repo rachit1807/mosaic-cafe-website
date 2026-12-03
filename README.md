@@ -1,6 +1,5 @@
 # Mosaic Café
 
-[![Live Website](https://img.shields.io/badge/Live_Website-Open_Mosaic_Café-183928?style=for-the-badge&logo=githubpages&logoColor=white)](https://rachit1807.github.io/mosaic-cafe-website/)
 
 An immersive café website that combines animated drink showcases, realistic menu photography, custom drink options, and a searchable 76-item food and beverage catalogue.
 
@@ -10,7 +9,6 @@ An immersive café website that combines animated drink showcases, realistic men
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 
 ## Highlights
 
@@ -19,9 +17,9 @@ An immersive café website that combines animated drink showcases, realistic men
 - Searchable 76-item menu across coffee, tea, juices, burgers, quick bites, pasta, mains, pizza, and desserts
 - A distinct product image for every menu item
 - Category filters and responsive menu cards
-- Demonstration shopping bag with quantity controls and total calculation
+- Shopping bag, itemized checkout bill, reference number, and print / save as PDF
 - Responsive layouts for desktop, tablet, and mobile
-- Static architecture suitable for GitHub Pages
+- Lightweight static frontend with no build step
 
 ## Project structure
 
@@ -43,11 +41,15 @@ python3 -m http.server 4173 --directory dist
 
 Then open [http://127.0.0.1:4173](http://127.0.0.1:4173) in a browser.
 
+## Deployment
 
-## Notes
+Import this repository into Vercel. Select **Other** as the framework and **dist** as the output directory. No build command or environment variables are required. The included `vercel.json` configures the output directory.
 
-- The shopping bag and checkout are demonstrations and do not process real orders or payments.
-- No database or server is required for the current sample website.
+## Checkout
+
+Add menu items or customised drinks to the bag, then select **Checkout · view bill**. The bill displays item quantities, unit prices, line totals, a reference, timestamp, and total. Use **Print / save bill** to print or save a PDF through the browser.
+
+This sample does not collect payments or send orders to a café. Cart and bills last for the current page session. No database is connected and no existing project databases are used.
 
 ## License
 

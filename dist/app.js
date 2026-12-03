@@ -47,11 +47,29 @@ function renderMenu(){const q=$('#menuSearch').value.trim().toLowerCase();const 
 function addHero(){const d=drinks[current];cart.push({name:d.name,price:price()/quantity,qty:quantity,image:d.image,detail:`${$('input[name=size]:checked').nextElementSibling.textContent} · ${$('#milk').value}`});afterAdd(d.name)}
 function addCatalog(i){const x=catalog[i];cart.push({name:x.name,price:x.price,qty:1,image:x.image,detail:x.cat});afterAdd(x.name)}
 function afterAdd(name){renderCart();showToast(`${name} added to your bag`)}
-function renderCart(){let count=0,total=0;cart.forEach(x=>{count+=x.qty;total+=x.price*x.qty});$('#bagCount').textContent=count;$('#subtotal').textContent=money(total);$('#bagItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="bag-item"><img src="${x.image}" alt=""><div><h4>${x.name} × ${x.qty}</h4><p>${x.detail}</p><strong>${money(x.price*x.qty)}</strong></div><button data-remove="${i}" aria-label="Remove ${x.name}">Remove</button></div>`).join(''):'<p class="empty">Your bag is waiting for something delicious.</p>';$$('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);renderCart()})}
+function renderCart(){let count=0,total=0;cart.forEach(x=>{count+=x.qty;total+=x.price*x.qty});$('#checkout').disabled=!cart.length;$('#bagCount').textContent=count;$('#subtotal').textContent=money(total);$('#bagItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="bag-item"><img src="${x.image}" alt=""><div><h4>${x.name} × ${x.qty}</h4><p>${x.detail}</p><strong>${money(x.price*x.qty)}</strong></div><button data-remove="${i}" aria-label="Remove ${x.name}">Remove</button></div>`).join(''):'<p class="empty">Your bag is waiting for something delicious.</p>';$$('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);renderCart()})}
 function showToast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
 function openBag(open=true){$('#bag').classList.toggle('open',open);$('#scrim').classList.toggle('open',open);$('#bag').setAttribute('aria-hidden',String(!open))}
-$('#prevDrink').onclick=()=>showDrink(current-1,-1);$('#nextDrink').onclick=()=>showDrink(current+1,1);$('#minus').onclick=()=>{quantity=Math.max(1,quantity-1);$('#quantity').textContent=quantity;refreshPrice()};$('#plus').onclick=()=>{quantity++;$('#quantity').textContent=quantity;refreshPrice()};$('#customizer').addEventListener('change',refreshPrice);$('#addHero').onclick=addHero;$('#bagButton').onclick=()=>openBag();$('#closeBag').onclick=()=>openBag(false);$('#scrim').onclick=()=>openBag(false);$('#checkout').onclick=()=>showToast('Demo only — checkout is not connected');
+$('#prevDrink').onclick=()=>showDrink(current-1,-1);$('#nextDrink').onclick=()=>showDrink(current+1,1);$('#minus').onclick=()=>{quantity=Math.max(1,quantity-1);$('#quantity').textContent=quantity;refreshPrice()};$('#plus').onclick=()=>{quantity++;$('#quantity').textContent=quantity;refreshPrice()};$('#customizer').addEventListener('change',refreshPrice);$('#addHero').onclick=addHero;$('#bagButton').onclick=()=>openBag();$('#closeBag').onclick=()=>openBag(false);$('#scrim').onclick=()=>openBag(false);$('#checkout').onclick=checkout;
 $$('.food-tabs button').forEach(b=>b.onclick=()=>{$$('.food-tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;renderMenu()});$('#menuSearch').addEventListener('input',renderMenu);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')showDrink(current+1,1);if(e.key==='ArrowLeft')showDrink(current-1,-1);if(e.key==='Escape')openBag(false)});
 let startX=0;const stage=$('#productStage'),cup=$('#cup3d');stage.addEventListener('pointerdown',e=>{startX=e.clientX;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointerup',e=>{const dx=e.clientX-startX;if(Math.abs(dx)>45)showDrink(current+(dx<0?1:-1),dx<0?1:-1)});stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cup.style.setProperty('--rx',`${-y*13}deg`);cup.style.setProperty('--ry',`${x*18}deg`);cup.style.setProperty('--mx',`${x*10}px`);cup.style.setProperty('--my',`${y*8}px`)});stage.addEventListener('pointerleave',()=>{cup.style.setProperty('--rx','0deg');cup.style.setProperty('--ry','0deg');cup.style.setProperty('--mx','0px');cup.style.setProperty('--my','0px')});
 renderDots();renderDrinks();renderMenu();refreshPrice();
+
+function checkout(){
+ if(!cart.length){showToast('Add something to your bag first');return;}
+ const items=cart.map(item=>({...item}));
+ const total=items.reduce((sum,item)=>sum+item.price*item.qty,0);
+ const receipt=document.createElement('dialog');
+ receipt.className='receipt';
+ receipt.setAttribute('aria-labelledby','receiptTitle');
+ const ref='MC-'+Date.now().toString(36).toUpperCase();
+ receipt.innerHTML=`<div class="receipt-brand">MOSAIC CAFÉ</div><h2 id="receiptTitle">Your bill</h2><p>Reference ${ref}<br>${new Date().toLocaleString('en-IN')}</p><div class="receipt-table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${items.map(x=>`<tr><td>${x.name}<small>${x.detail}</small></td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.price*x.qty)}</td></tr>`).join('')}</tbody></table></div><div class="receipt-total"><span>Total</span><strong>${money(total)}</strong></div><p class="receipt-note">Sample bill · No payment collected.<br>No order has been sent to the café. No additional charges applied.</p><div class="receipt-actions"><button id="printBill">Print / save bill</button><button id="finishBill">Continue browsing</button></div>`;
+ document.body.append(receipt);
+ openBag(false);cart=[];renderCart();
+ receipt.querySelector('#printBill').onclick=()=>window.print();
+ receipt.querySelector('#finishBill').onclick=()=>receipt.close();
+ receipt.addEventListener('close',()=>{receipt.remove();$('#bagButton').focus()});
+ receipt.showModal();
+}
+renderCart();
