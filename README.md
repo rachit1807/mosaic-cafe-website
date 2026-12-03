@@ -1,5 +1,7 @@
 # Mosaic Café
 
+[![Live Website](https://img.shields.io/badge/Live_on_Vercel-Open_Mosaic_Café-183928?style=for-the-badge&logo=vercel&logoColor=white)](https://mosaic-cafe-website.vercel.app/)
+
 
 An immersive café website that combines animated drink showcases, realistic menu photography, custom drink options, and a searchable 76-item food and beverage catalogue.
 
@@ -9,6 +11,7 @@ An immersive café website that combines animated drink showcases, realistic men
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 ## Highlights
 
@@ -43,7 +46,11 @@ Then open [http://127.0.0.1:4173](http://127.0.0.1:4173) in a browser.
 
 ## Deployment
 
-Import this repository into Vercel. Select **Other** as the framework and **dist** as the output directory. No build command or environment variables are required. The included `vercel.json` configures the output directory.
+The production frontend is hosted on Vercel and automatically deploys from the `main` branch.
+
+**Live website:** [https://mosaic-cafe-website.vercel.app/](https://mosaic-cafe-website.vercel.app/)
+
+For a new Vercel project, import this repository, select **Other** as the framework, and use **dist** as the output directory. No build command or environment variables are required. The included `vercel.json` configures the output directory.
 
 ## Checkout
 
