@@ -54,7 +54,7 @@ For a new Vercel project, import this repository, select **Other** as the framew
 
 ## Checkout
 
-Add menu items or customised drinks to the bag, then select **Checkout · view bill**. The bill displays item quantities, unit prices, line totals, a reference, timestamp, and total. Use **Print / save bill** to print or save a PDF through the browser.
+Add menu items or customised drinks to the bag, then select **Checkout · view bill**. The receipt displays invoice details, item quantities, unit prices, line totals, subtotal, CGST, SGST, service charge, and grand total. Use **Print / save bill** to create a clean, white PDF through the browser.
 
 This sample does not collect payments or send orders to a café. Cart and bills last for the current page session. No database is connected and no existing project databases are used.
 

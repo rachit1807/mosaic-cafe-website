@@ -59,12 +59,15 @@ renderDots();renderDrinks();renderMenu();refreshPrice();
 function checkout(){
  if(!cart.length){showToast('Add something to your bag first');return;}
  const items=cart.map(item=>({...item}));
- const total=items.reduce((sum,item)=>sum+item.price*item.qty,0);
+ const subtotal=items.reduce((sum,item)=>sum+item.price*item.qty,0);
+ const cgst=subtotal*.025,sgst=subtotal*.025,total=subtotal+cgst+sgst;
+ const billMoney=value=>`₹${value.toFixed(2)}`;
  const receipt=document.createElement('dialog');
  receipt.className='receipt';
  receipt.setAttribute('aria-labelledby','receiptTitle');
  const ref='MC-'+Date.now().toString(36).toUpperCase();
- receipt.innerHTML=`<div class="receipt-brand">MOSAIC CAFÉ</div><h2 id="receiptTitle">Your bill</h2><p>Reference ${ref}<br>${new Date().toLocaleString('en-IN')}</p><div class="receipt-table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${items.map(x=>`<tr><td>${x.name}<small>${x.detail}</small></td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.price*x.qty)}</td></tr>`).join('')}</tbody></table></div><div class="receipt-total"><span>Total</span><strong>${money(total)}</strong></div><p class="receipt-note">Sample bill · No payment collected.<br>No order has been sent to the café. No additional charges applied.</p><div class="receipt-actions"><button id="printBill">Print / save bill</button><button id="finishBill">Continue browsing</button></div>`;
+ const issuedAt=new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+ receipt.innerHTML=`<div class="receipt-heading"><div class="receipt-logo">M</div><div><div class="receipt-brand">MOSAIC CAFÉ</div><p>Drinks & bites · Your neighbourhood, India</p></div><strong>TAX RECEIPT</strong></div><div class="receipt-meta"><div><span>Bill number</span><strong>${ref}</strong></div><div><span>Issued</span><strong>${issuedAt}</strong></div><div><span>Order type</span><strong>Café order</strong></div></div><h2 id="receiptTitle">Order bill</h2><div class="receipt-table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>${items.map(x=>`<tr><td>${x.name}<small>${x.detail}</small></td><td>${x.qty}</td><td>${billMoney(x.price)}</td><td>${billMoney(x.price*x.qty)}</td></tr>`).join('')}</tbody></table></div><div class="receipt-totals"><div><span>Subtotal</span><strong>${billMoney(subtotal)}</strong></div><div><span>CGST (2.5%)</span><strong>${billMoney(cgst)}</strong></div><div><span>SGST (2.5%)</span><strong>${billMoney(sgst)}</strong></div><div><span>Service charge</span><strong>${billMoney(0)}</strong></div><div class="receipt-grand"><span>Grand total</span><strong>${billMoney(total)}</strong></div></div><div class="receipt-footer"><strong>Thank you for visiting Mosaic Café.</strong><span>GST shown at 5% for this demonstration bill. No payment was collected and no order was submitted.</span></div><div class="receipt-actions"><button id="printBill">Print / save bill</button><button id="finishBill">Continue browsing</button></div>`;
  document.body.append(receipt);
  openBag(false);cart=[];renderCart();
  receipt.querySelector('#printBill').onclick=()=>window.print();
