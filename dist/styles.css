@@ -43,7 +43,7 @@
   .hero-word{top:310px;font-size:30vw}
   .product-stage{top:235px;left:8%;width:84%;height:370px}
   .cup-3d{height:100%}
-  .drag-hint{bottom:0;font-size:10px}
+  .drag-hint{display:none}
   .customizer{top:625px;bottom:auto;left:16px;right:16px;width:auto;padding:18px;border-radius:22px}
   .customizer-head{align-items:center;gap:12px;padding-bottom:13px}
   .customizer-head strong{font-size:20px;line-height:1.05}
